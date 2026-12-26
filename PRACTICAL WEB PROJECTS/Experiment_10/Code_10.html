@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background-color: #ffffff;
+      color: #000000;
+    }
+    .navbar {
+      width: 100%;
+      background-color: #222;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.5rem;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+    #menu-toggle {
+      display: none;
+    }
+    .split {
+      display: none;
+      font-size: 1.5rem;
+      color: #ffffff;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.25rem 0.5rem;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #f0a500;
+    }
+    .actions {
+      display: flex;
+      gap: 1.2rem;
+    }
+    .actions a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+    .actions a:hover {
+      color: #f0a500;
+    }
+    main {
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+    }
+    main h1 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 0.15rem;
+    }
+    main p {
+      font-size: 1rem;
+      font-weight: normal;
+      color: #111111;
+    }
+    @media (max-width: 768px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+      .split {
+        display: block;
+      }
+      .nav-links,
+      .actions {
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        max-height: 0;
+        overflow: hidden;
+        padding: 0;
+        gap: 0;
+      }
+      .nav-links li a,
+      .actions a {
+        display: block;
+        padding: 0.65rem 0;
+      }
+      #menu-toggle:checked ~ .nav-links {
+        max-height: 400px;
+      }
+      #menu-toggle:checked ~ .actions {
+        max-height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">ShopEase</div>
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="split" aria-label="Toggle Menu">&#9776;</label>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Categories</a></li>
+      <li><a href="#">Deals</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <div class="actions">
+      <a href="#">Cart &#128722;</a>
+      <a href="#">Login</a>
+    </div>+-
+  </nav>
+  <main>
+    <h1>Welcome to ShopEase!</h1>
+    <p>Your one-stop destination for all shopping needs.</p>
+  </main>
+   <footer style="position: fixed; bottom: 0; left: 0; width: 100%; text-align: center; background: #f1f1f1; padding: 10px;">
+    Name:AYUSH RAI | Roll No: 2026B01010974
+</footer>
+</body>
+</html>
