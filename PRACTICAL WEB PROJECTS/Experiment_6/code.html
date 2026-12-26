@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopEasy Page</title>
+    <style>
+        body {
+            background-color: #f5f5f5;
+            background-size: cover;
+            background-attachment: fixed;
+            font-family: sans-serif;
+            margin: 0;
+        }
+        .header {  
+            color: white; text-align: center;
+            background-color: #222222; padding: 15px;
+        }
+        .header h1 {
+            font-size: 24px; margin: 0;
+        }
+        .product-card {
+            background-color: white;
+            border: 1px solid #dddddd;
+            border-radius: 6px; width: 250px;
+            margin: 50px auto; padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05); 
+        }
+       
+        .image-container {
+            background-color: #fcfcfc;
+            border: 1px solid #eeeeee;
+            border-radius: 4px; text-align: center;
+            padding: 10px;
+        }
+        .image-container img {
+            width: 150px; height: 150px;
+            object-fit: contain; 
+        }
+        h3 {
+            font-size: 14px; margin: 10px 0 5px 0;
+        }
+        p {
+            font-size: 11px; color: grey;
+            margin: 0 0 10px 0;
+            line-height: 1.4;
+        }       
+        .prices {
+            margin-bottom: 15px;
+        }
+        .new-price {
+            font-weight: bold; font-size: 14px;
+            margin-right: 5px;
+        }
+        .old-price {
+            color: #b0b0b0; font-size: 11px;
+            text-decoration: line-through; 
+        }       
+        .cart-btn {
+            background-color: #1976d2;
+            color: white; border: none;
+            border-radius: 4px; width: 100%;
+            padding: 8px; font-size: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .cart-btn:hover {
+            background-color: #115293; 
+        }
+    </style>
+</head>
+<body>  
+    <div class="header">
+        <h1>ShopEasy</h1>
+    </div>   
+    <div class="product-card">      
+        <div class="image-container">           
+            <img src="tshirt.png" alt="Green T-Shirt">
+        </div>       
+        <h3>Classic Cotton T-Shirt</h3>
+        <p>Soft, breathable cotton. Regular fit. Available in multiple colors.</p>      
+        <div class="prices">
+            <span class="new-price">₹799</span>
+            <span class="old-price">₹1,199</span>
+        </div>    
+        <button class="cart-btn">Add to Cart</button>
+    </div>
+    <footer style="position: fixed; bottom: 0; left: 0; width: 100%; text-align: center; background: #f1f1f1; padding: 10px;">
+    Name:AYUSH RAI | Roll No: 2026B01010974
+</footer>
+</body>
+</html>
