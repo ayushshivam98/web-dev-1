@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIKe</title>
+  <style>
+  
+    .container {
+      display: flex;
+      gap: 20px; 
+      flex-wrap: wrap; 
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      position: relative;   
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 2px solid black;
+      padding: 15px;
+    }
+    .card img {
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+    }
+   
+    .like-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+    }
+    .like-btn.liked {
+      color: red;
+      border-color: red;
+    }
+    /* Rating Styling */
+    .rating {
+      color: #f5a623;        /* Gold star color */
+      font-size: 18px;
+      margin: 5px 0;
+    }
+    .rating span {
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+      <button class="like-btn" onclick="toggleLike(this)">♡</button>
+      <img src="night_stars_sky_222298_3840x2160.jpg" alt="product">
+      <h2>PRODUCT</h2>
+      <div class="rating">★★★★☆ <span>(4.2)</span></div>
+      <p>durable and stylish</p>
+      <p>₹ 799</p>
+    </div>
+
+    <div class="card">
+      <button class="like-btn" onclick="toggleLike(this)">♡</button>
+      <img src="night_stars_sky_222298_3840x2160.jpg" alt="product">
+      <h2>PRODUCT</h2>
+      <div class="rating">★★★★★ <span>(4.9)</span></div>
+      <p>durable and stylish</p>
+      <p>₹ 799</p>
+    </div>
+
+    <div class="card">
+      <button class="like-btn" onclick="toggleLike(this)">♡</button>
+      <img src="night_stars_sky_222298_3840x2160.jpg" alt="product">
+      <h2>PRODUCT</h2>
+      <div class="rating">★★★★☆ <span>(4.0)</span></div>
+      <p>durable and stylish</p>
+      <p>₹ 799</p>
+    </div>
+
+    <div class="card">
+      <button class="like-btn" onclick="toggleLike(this)">♡</button>
+      <img src="night_stars_sky_222298_3840x2160.jpg" alt="product">
+      <h2>PRODUCT</h2>
+      <div class="rating">★★★☆☆ <span>(3.5)</span></div>
+      <p>durable and stylish</p>
+      <p>₹ 799</p>
+    </div>
+  </main>
+
+  <script>
+    function toggleLike(button) {
+      button.classList.toggle('liked');
+      button.textContent = button.classList.contains('liked') ? '♥' : '♡';
+    }
+  </script>
+</body>
+</html>
