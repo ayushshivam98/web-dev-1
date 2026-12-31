@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VEXORA — Everyday Essentials &amp; Accessories</title>
+  <style>
+    :root {
+      --gold: #d6b46a;
+      --gold-soft: #edd8a4;
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --surface-alt: #1b1812;
+      --text: #f3efe6;
+      --muted: #a39c8f;
+      --border: #2e281d;
+      --border-gold: #5e4b2a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      counter-reset: bag-count 0;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: normal;
+      letter-spacing: 0.2px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .state-input {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .bag-input:checked {
+      counter-increment: bag-count;
+    }
+
+    .bag-counter::after {
+      content: counter(bag-count);
+    }
+
+    .top-bar {
+      background-color: var(--gold);
+      color: #120f0a;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .top-bar .sep {
+      margin: 0 10px;
+      opacity: 0.6;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 6%;
+      background-color: rgba(10, 10, 10, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-logo {
+      font-family: Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: var(--gold);
+    }
+
+    .brand-logo span {
+      color: #ffffff;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 20px;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .main-nav a:hover,
+    .text-link:hover,
+    .action-btn:hover {
+      color: var(--gold);
+    }
+
+    .search-box {
+      width: 210px;
+      padding: 9px 12px;
+      background-color: #161616;
+      border: 1px solid #3a3224;
+      border-radius: 2px;
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    .search-box::placeholder {
+      color: #888175;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .action-btn {
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s ease;
+    }
+
+    .menu-toggle-btn {
+      display: none;
+      cursor: pointer;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      margin: 24px 6% 0;
+      min-height: 470px;
+      padding: 56px;
+      display: flex;
+      align-items: center;
+      border: 1px solid #47381f;
+      background-image:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 48%, rgba(0, 0, 0, 0.25) 100%),
+        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-content {
+      max-width: 540px;
+    }
+
+    .kicker {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 5.8vw, 68px);
+      line-height: 1.05;
+      margin: 14px 0 18px;
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: #d8d3c9;
+      max-width: 440px;
+      margin-bottom: 28px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: #120f0a;
+      border: 1px solid var(--gold);
+    }
+
+    .btn-primary:hover {
+      background-color: transparent;
+      color: var(--gold);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--gold);
+      color: #120f0a;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .highlights {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px 48px;
+      margin-top: 24px;
+      padding: 18px 6%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #c7beac;
+    }
+
+    .section {
+      padding: 64px 6%;
+    }
+
+    .section-alt {
+      background-color: #101010;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .section-header h2 {
+      font-size: 32px;
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 13px;
+    }
+
+    .text-link {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .category-card {
+      position: relative;
+      height: 210px;
+      padding: 20px;
+      display: flex;
+      align-items: flex-end;
+      border: 1px solid #3a3020;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .category-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.15) 65%, transparent 100%);
+    }
+
+    .category-card:hover {
+      border-color: var(--gold);
+    }
+
+    .category-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    .category-label h3 {
+      font-size: 21px;
+      color: #ffffff;
+    }
+
+    .category-label span {
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--gold-soft);
+    }
+
+    .cat-fashion-bg {
+      background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700');
+    }
+
+    .cat-tech-bg {
+      background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700');
+    }
+
+    .cat-footwear-bg {
+      background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700');
+    }
+
+    .cat-watches-bg {
+      background-image: url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=700');
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      background-color: transparent;
+      border: 1px solid #483b25;
+      color: #ccc2af;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    #f-all:checked ~ main .filter-bar label[for="f-all"],
+    #f-bestseller:checked ~ main .filter-bar label[for="f-bestseller"],
+    #f-new:checked ~ main .filter-bar label[for="f-new"],
+    #f-sale:checked ~ main .filter-bar label[for="f-sale"],
+    #f-apparel:checked ~ main .filter-bar label[for="f-apparel"],
+    #f-tech:checked ~ main .filter-bar label[for="f-tech"],
+    #f-footwear:checked ~ main .filter-bar label[for="f-footwear"],
+    #f-watches:checked ~ main .filter-bar label[for="f-watches"],
+    #f-bags:checked ~ main .filter-bar label[for="f-bags"] {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: #120f0a;
+      font-weight: 700;
+    }
+
+    #f-bestseller:checked ~ main .product-card:not(.tag-bestseller),
+    #f-new:checked ~ main .product-card:not(.tag-new),
+    #f-sale:checked ~ main .product-card:not(.tag-sale),
+    #f-apparel:checked ~ main .product-card:not(.cat-apparel),
+    #f-tech:checked ~ main .product-card:not(.cat-tech),
+    #f-footwear:checked ~ main .product-card:not(.cat-footwear),
+    #f-watches:checked ~ main .product-card:not(.cat-watches),
+    #f-bags:checked ~ main .product-card:not(.cat-bags) {
+      display: none;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .product-media {
+      position: relative;
+      height: 225px;
+      background-color: #1f1f1f;
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 8px;
+      background-color: var(--gold);
+      color: #120f0a;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .product-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 15px;
+    }
+
+    .product-cat {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .product-details h3 {
+      font-size: 16px;
+      margin: 6px 0;
+    }
+
+    .rating {
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .rating span {
+      color: #8f8a80;
+      font-size: 11px;
+      margin-left: 4px;
+    }
+
+    .size-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .size-select {
+      padding: 3px 8px;
+      background-color: #1c1c1c;
+      border: 1px solid #3f3626;
+      color: var(--text);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .size-select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .price-row {
+      margin: 10px 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .price-old {
+      margin-left: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #847e73;
+      text-decoration: line-through;
+    }
+
+    .add-btn {
+      margin-top: auto;
+      display: block;
+      width: 100%;
+      padding: 9px;
+      text-align: center;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .add-btn::after {
+      content: "Add to bag";
+    }
+
+    .add-btn:hover {
+      background-color: rgba(214, 180, 106, 0.14);
+      border-color: var(--gold);
+    }
+
+    #b1:checked ~ main .card-1 .add-btn,
+    #b2:checked ~ main .card-2 .add-btn,
+    #b3:checked ~ main .card-3 .add-btn,
+    #b4:checked ~ main .card-4 .add-btn,
+    #b5:checked ~ main .card-5 .add-btn,
+    #b6:checked ~ main .card-6 .add-btn,
+    #b7:checked ~ main .card-7 .add-btn,
+    #b8:checked ~ main .card-8 .add-btn,
+    #b9:checked ~ main .card-9 .add-btn,
+    #b10:checked ~ main .card-10 .add-btn,
+    #b11:checked ~ main .card-11 .add-btn,
+    #b12:checked ~ main .card-12 .add-btn,
+    #b13:checked ~ main .card-13 .add-btn,
+    #b14:checked ~ main .card-14 .add-btn,
+    #b15:checked ~ main .card-15 .add-btn,
+    #b16:checked ~ main .card-16 .add-btn {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: #120f0a;
+    }
+
+    #b1:checked ~ main .card-1 .add-btn::after,
+    #b2:checked ~ main .card-2 .add-btn::after,
+    #b3:checked ~ main .card-3 .add-btn::after,
+    #b4:checked ~ main .card-4 .add-btn::after,
+    #b5:checked ~ main .card-5 .add-btn::after,
+    #b6:checked ~ main .card-6 .add-btn::after,
+    #b7:checked ~ main .card-7 .add-btn::after,
+    #b8:checked ~ main .card-8 .add-btn::after,
+    #b9:checked ~ main .card-9 .add-btn::after,
+    #b10:checked ~ main .card-10 .add-btn::after,
+    #b11:checked ~ main .card-11 .add-btn::after,
+    #b12:checked ~ main .card-12 .add-btn::after,
+    #b13:checked ~ main .card-13 .add-btn::after,
+    #b14:checked ~ main .card-14 .add-btn::after,
+    #b15:checked ~ main .card-15 .add-btn::after,
+    #b16:checked ~ main .card-16 .add-btn::after {
+      content: "Added \2713";
+    }
+
+    .offer-banner {
+      margin: 0 6%;
+      padding: 44px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(115deg, #1b160d 0%, #090909 100%);
+    }
+
+    .offer-banner h2 {
+      font-size: 34px;
+      line-height: 1.18;
+      margin: 10px 0 8px;
+    }
+
+    .offer-banner p {
+      color: #bdb6a8;
+      font-size: 13px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .time-box {
+      min-width: 56px;
+      padding: 8px 10px;
+      text-align: center;
+      border: 1px solid #4d3f26;
+      background-color: rgba(0, 0, 0, 0.35);
+    }
+
+    .time-box strong {
+      display: block;
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .time-box span {
+      font-size: 9px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .story-layout img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border: 1px solid #4f3f24;
+      filter: sepia(0.14);
+    }
+
+    .story-copy h2 {
+      font-size: 34px;
+      line-height: 1.2;
+      margin: 12px 0 16px;
+    }
+
+    .story-copy p {
+      color: #b5aea1;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .founder-card {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 32px;
+      align-items: center;
+      max-width: 780px;
+      padding: 34px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-gold);
+    }
+
+    .founder-avatar {
+      width: 140px;
+      height: 140px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 40px;
+      letter-spacing: 3px;
+    }
+
+    .founder-info h3 {
+      font-size: 28px;
+      line-height: 1.2;
+      margin: 8px 0 4px;
+    }
+
+    .founder-role {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .founder-bio {
+      color: #cbc4b6;
+      font-size: 13px;
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .founder-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 14px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .perk-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .perk-card {
+      padding: 24px 18px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .perk-index {
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 18px;
+    }
+
+    .perk-card h3 {
+      font-size: 17px;
+      margin: 10px 0 6px;
+    }
+
+    .perk-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .review-card {
+      padding: 24px;
+      background-color: #181818;
+      border: 1px solid var(--border);
+    }
+
+    .review-card p {
+      color: #cbc4b6;
+      font-size: 13px;
+      line-height: 1.75;
+      margin: 12px 0 16px;
+    }
+
+    .review-card strong {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    details {
+      padding: 15px 18px;
+      background-color: #121212;
+      border: 1px solid var(--border);
+    }
+
+    details[open] {
+      border-color: var(--border-gold);
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    details p {
+      padding-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-info-list {
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-info-row {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-info-row span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .contact-info-row p {
+      color: #d8d3c9;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 28px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-gold);
+    }
+
+    .contact-form label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 11px 13px;
+      background-color: var(--bg);
+      border: 1px solid #3c3425;
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 95px;
+    }
+
+    .contact-form .send-btn {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .contact-form:valid .send-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .form-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .form-success {
+      display: none;
+      padding: 28px;
+      background-color: var(--surface);
+      border: 1px solid var(--gold);
+    }
+
+    .form-success h3 {
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .form-success p {
+      color: #cbc4b6;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    #contact-done:checked ~ main .contact-form {
+      display: none;
+    }
+
+    #contact-done:checked ~ main .contact-success {
+      display: block;
+    }
+
+    .newsletter {
+      padding: 54px 6%;
+      text-align: center;
+      background-color: var(--surface-alt);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .newsletter h2 {
+      font-size: 30px;
+      margin-top: 8px;
+    }
+
+    .newsletter p {
+      color: var(--muted);
+      margin: 8px 0 22px;
+      font-size: 13px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      background-color: var(--bg);
+      border: 1px solid var(--border-gold);
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    .newsletter-form input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .sub-btn {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .newsletter-form input:valid ~ .sub-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .field-error {
+      display: none;
+      width: 100%;
+      font-size: 11px;
+      color: #e4a373;
+      margin-top: 4px;
+    }
+
+    .newsletter-form input:not(:placeholder-shown):invalid ~ .field-error {
+      display: block;
+    }
+
+    .sub-success {
+      display: none;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      background-color: var(--bg);
+      border: 1px solid var(--gold);
+    }
+
+    .sub-success p {
+      margin: 0 0 10px;
+      color: var(--gold-soft);
+    }
+
+    #sub-done:checked ~ main .newsletter-form {
+      display: none;
+    }
+
+    #sub-done:checked ~ main .sub-success {
+      display: block;
+    }
+
+    .site-footer {
+      padding: 48px 6% 24px;
+      background-color: #050505;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.4fr;
+      gap: 32px;
+    }
+
+    .footer-brand p {
+      max-width: 290px;
+      margin-top: 12px;
+      color: #969084;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .social-links a {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 11px;
+      text-transform: lowercase;
+    }
+
+    .social-links a:hover {
+      background-color: var(--gold);
+      color: #120f0a;
+    }
+
+    .footer-col h3 {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .footer-col a,
+    .footer-col p {
+      display: block;
+      margin: 8px 0;
+      color: #9c968a;
+      font-size: 12px;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid #262118;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      color: #777166;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 50;
+      width: min(400px, 100vw);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #111111;
+      border-left: 1px solid var(--border-gold);
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+    }
+
+    #bag-open:checked ~ .bag-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #bag-open:checked ~ .bag-drawer {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-head h2 {
+      font-size: 22px;
+      color: var(--gold);
+    }
+
+    .drawer-close {
+      cursor: pointer;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .drawer-close:hover {
+      background-color: var(--gold);
+      color: #120f0a;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+    }
+
+    .drawer-empty {
+      padding: 36px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .drawer-item {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-item img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border: 1px solid var(--border-gold);
+      flex-shrink: 0;
+    }
+
+    .drawer-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .drawer-item-info strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .drawer-item-info span {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .drawer-item-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .item-remove {
+      font-size: 10px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+    }
+
+    .item-remove:hover {
+      color: #e4a373;
+      border-color: #e4a373;
+    }
+
+    .drawer-foot {
+      display: none;
+      padding: 18px 22px;
+      border-top: 1px solid var(--border);
+      background-color: #0b0b0b;
+    }
+
+    .drawer-foot p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .bag-input:checked ~ .bag-drawer .bag-empty {
+      display: none;
+    }
+
+    .bag-input:checked ~ .bag-drawer .bag-foot {
+      display: block;
+    }
+
+    #b1:checked ~ .bag-drawer .bag-item-1,
+    #b2:checked ~ .bag-drawer .bag-item-2,
+    #b3:checked ~ .bag-drawer .bag-item-3,
+    #b4:checked ~ .bag-drawer .bag-item-4,
+    #b5:checked ~ .bag-drawer .bag-item-5,
+    #b6:checked ~ .bag-drawer .bag-item-6,
+    #b7:checked ~ .bag-drawer .bag-item-7,
+    #b8:checked ~ .bag-drawer .bag-item-8,
+    #b9:checked ~ .bag-drawer .bag-item-9,
+    #b10:checked ~ .bag-drawer .bag-item-10,
+    #b11:checked ~ .bag-drawer .bag-item-11,
+    #b12:checked ~ .bag-drawer .bag-item-12,
+    #b13:checked ~ .bag-drawer .bag-item-13,
+    #b14:checked ~ .bag-drawer .bag-item-14,
+    #b15:checked ~ .bag-drawer .bag-item-15,
+    #b16:checked ~ .bag-drawer .bag-item-16 {
+      display: flex;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      padding: 20px;
+      place-items: center;
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-box {
+      max-width: 420px;
+      width: 100%;
+      padding: 32px;
+      text-align: center;
+      background-color: var(--surface);
+      border: 1px solid var(--gold);
+    }
+
+    .modal-box h2 {
+      font-size: 28px;
+      color: var(--gold);
+      margin: 10px 0 12px;
+    }
+
+    .modal-box p {
+      color: #cbc4b6;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    #order-done:checked ~ .modal-overlay {
+      display: grid;
+    }
+
+    @media (max-width: 960px) {
+      .site-header {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .menu-toggle-btn {
+        display: inline-block;
+      }
+
+      .main-nav {
+        display: none;
+        order: 4;
+        width: 100%;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 0 4px;
+        border-top: 1px solid var(--border);
+      }
+
+      #nav-toggle:checked ~ .site-header .main-nav {
+        display: flex;
+      }
+
+      .search-box {
+        order: 3;
+        width: 100%;
+      }
+
+      .product-grid,
+      .perk-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        padding: 14px 5%;
+      }
+
+      .brand-logo {
+        font-size: 22px;
+        letter-spacing: 3px;
+      }
+
+      .header-actions {
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        margin: 14px 4% 0;
+        min-height: 390px;
+        padding: 32px 24px;
+      }
+
+      .section {
+        padding: 44px 5%;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .category-card {
+        height: 150px;
+        padding: 14px;
+      }
+
+      .product-grid {
+        gap: 10px;
+      }
+
+      .product-media {
+        height: 165px;
+      }
+
+      .product-details {
+        padding: 12px;
+      }
+
+      .product-details h3 {
+        font-size: 14px;
+      }
+
+      .offer-banner {
+        margin: 0 4%;
+        padding: 30px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .offer-banner h2 {
+        font-size: 28px;
+      }
+
+      .story-layout,
+      .review-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-layout img {
+        height: 240px;
+      }
+
+      .founder-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 20px;
+        text-align: center;
+      }
+
+      .founder-avatar {
+        width: 112px;
+        height: 112px;
+        font-size: 32px;
+      }
+
+      .founder-meta {
+        justify-content: center;
+      }
+
+      .perk-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="nav-toggle" class="state-input">
+  <input type="checkbox" id="bag-open" class="state-input">
+  <input type="checkbox" id="order-done" class="state-input">
+  <input type="checkbox" id="sub-done" class="state-input">
+  <input type="checkbox" id="contact-done" class="state-input">
+
+  <input type="radio" name="shop-filter" id="f-all" class="state-input" checked>
+  <input type="radio" name="shop-filter" id="f-bestseller" class="state-input">
+  <input type="radio" name="shop-filter" id="f-new" class="state-input">
+  <input type="radio" name="shop-filter" id="f-sale" class="state-input">
+  <input type="radio" name="shop-filter" id="f-apparel" class="state-input">
+  <input type="radio" name="shop-filter" id="f-tech" class="state-input">
+  <input type="radio" name="shop-filter" id="f-footwear" class="state-input">
+  <input type="radio" name="shop-filter" id="f-watches" class="state-input">
+  <input type="radio" name="shop-filter" id="f-bags" class="state-input">
+
+  <input type="checkbox" id="b1" class="state-input bag-input">
+  <input type="checkbox" id="b2" class="state-input bag-input">
+  <input type="checkbox" id="b3" class="state-input bag-input">
+  <input type="checkbox" id="b4" class="state-input bag-input">
+  <input type="checkbox" id="b5" class="state-input bag-input">
+  <input type="checkbox" id="b6" class="state-input bag-input">
+  <input type="checkbox" id="b7" class="state-input bag-input">
+  <input type="checkbox" id="b8" class="state-input bag-input">
+  <input type="checkbox" id="b9" class="state-input bag-input">
+  <input type="checkbox" id="b10" class="state-input bag-input">
+  <input type="checkbox" id="b11" class="state-input bag-input">
+  <input type="checkbox" id="b12" class="state-input bag-input">
+  <input type="checkbox" id="b13" class="state-input bag-input">
+  <input type="checkbox" id="b14" class="state-input bag-input">
+  <input type="checkbox" id="b15" class="state-input bag-input">
+  <input type="checkbox" id="b16" class="state-input bag-input">
+
+  <div class="top-bar">
+    VEXORA Seasonal Edit
+    <span class="sep">&bull;</span>
+    Up to 40% off select pieces
+    <span class="sep">&bull;</span>
+    Free shipping above ₹999
+  </div>
+
+  <header class="site-header">
+    <a class="brand-logo" href="#home">VEX<span>ORA</span></a>
+    <nav class="main-nav">
+      <a href="#home">Home</a>
+      <a href="#collections">Collections</a>
+      <a href="#shop">Shop</a>
+      <a href="#offers">Offers</a>
+      <a href="#story">About</a>
+      <a href="#founder">Developer</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <input class="search-box" type="search" list="product-list" placeholder="Browse 16 products..." aria-label="Search products">
+    <datalist id="product-list">
+      <option value="Classic Gold-Tone Watch"></option>
+      <option value="Studio Wireless Headphones"></option>
+      <option value="Retro Instant Camera"></option>
+      <option value="Urban Statement Sneakers"></option>
+      <option value="Everyday Leather Tote"></option>
+      <option value="Weekend Layering Set"></option>
+      <option value="Minimal Desk Accent"></option>
+      <option value="Heritage Chronograph Watch"></option>
+      <option value="Obsidian Smart Watch"></option>
+      <option value="Polarized Classic Sunglasses"></option>
+      <option value="Court Low-Top Sneakers"></option>
+      <option value="Canvas Street Sneakers"></option>
+      <option value="Heavyweight Cotton Tee"></option>
+      <option value="Tailored Utility Jacket"></option>
+      <option value="Commuter Travel Backpack"></option>
+      <option value="Structured Carryall Bag"></option>
+    </datalist>
+    <div class="header-actions">
+      <label for="bag-open" class="action-btn">Bag (<span class="bag-counter"></span>)</label>
+      <label for="nav-toggle" class="menu-toggle-btn">Menu</label>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="kicker">New Season Collection</span>
+        <h1>Everyday style, <em>done right.</em></h1>
+        <p>Watches, audio gear, footwear, apparel, and daily bags brought together in a clean storefront built for people who care about the details.</p>
+        <div class="hero-buttons">
+          <a class="btn-primary" href="#shop">Shop Collection &rarr;</a>
+          <a class="btn-outline" href="#story">Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="highlights">
+      <span>16 Curated Pieces</span>
+      <span>Free Delivery Over ₹999</span>
+      <span>7-Day Easy Returns</span>
+      <span>Pure HTML &amp; CSS Storefront</span>
+    </div>
+
+    <section class="section" id="collections">
+      <div class="section-header">
+        <div>
+          <h2>Browse by category</h2>
+          <p>Start with the essentials that fit your daily routine.</p>
+        </div>
+        <a class="text-link" href="#shop">View all 16 &rarr;</a>
+      </div>
+      <div class="category-grid">
+        <a class="category-card cat-fashion-bg" href="#shop">
+          <div class="category-label">
+            <h3>Apparel</h3>
+            <span>Wardrobe staples</span>
+          </div>
+        </a>
+        <a class="category-card cat-tech-bg" href="#shop">
+          <div class="category-label">
+            <h3>Audio &amp; Tech</h3>
+            <span>Everyday gadgets</span>
+          </div>
+        </a>
+        <a class="category-card cat-footwear-bg" href="#shop">
+          <div class="category-label">
+            <h3>Footwear</h3>
+            <span>Daily sneakers</span>
+          </div>
+        </a>
+        <a class="category-card cat-watches-bg" href="#shop">
+          <div class="category-label">
+            <h3>Watches &amp; Acc.</h3>
+            <span>Timepieces &amp; shades</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="shop">
+      <div class="section-header">
+        <div>
+          <h2>Featured pieces</h2>
+          <p>Filter by collection or tag, and add items straight to your bag.</p>
+        </div>
+        <label for="f-all" class="text-link">Reset filter &rarr;</label>
+      </div>
+
+      <div class="filter-bar">
+        <label for="f-all" class="filter-btn">All (16)</label>
+        <label for="f-bestseller" class="filter-btn">Bestsellers</label>
+        <label for="f-new" class="filter-btn">New In</label>
+        <label for="f-sale" class="filter-btn">On Sale</label>
+        <label for="f-watches" class="filter-btn">Watches &amp; Acc.</label>
+        <label for="f-tech" class="filter-btn">Audio &amp; Tech</label>
+        <label for="f-footwear" class="filter-btn">Footwear</label>
+        <label for="f-apparel" class="filter-btn">Apparel</label>
+        <label for="f-bags" class="filter-btn">Bags &amp; More</label>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card card-1 cat-watches tag-bestseller tag-sale">
+          <div class="product-media">
+            <span class="badge">Bestseller</span>
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSzUNjve3pZdbMaf_GM0XM2brdtb4QO2phy-RP8oTHTTlfGhoIE4aSmozdq0EnboO2kTUgDUTVL6Abid4NxcIyDZx-9TPzp" alt="Minimal wristwatch">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Watches</span>
+            <h3>Classic Gold-Tone Watch</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;<span>(128)</span></div>
+            <div class="price-row">₹2,499 <span class="price-old">₹3,199</span></div>
+            <label for="b1" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-2 cat-tech tag-bestseller tag-sale">
+          <div class="product-media">
+            <span class="badge">Popular</span>
+            <img src="https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?q=80&w=1626&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Over-ear wireless headphones">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Audio &amp; Tech</span>
+            <h3>Studio Wireless Headphones</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;<span>(96)</span></div>
+            <div class="price-row">₹1,899 <span class="price-old">₹2,399</span></div>
+            <label for="b2" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-3 cat-tech tag-new">
+          <div class="product-media">
+            <span class="badge">New</span>
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600" alt="Classic black camera">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Audio &amp; Tech</span>
+            <h3>Retro Instant Camera</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;<span>(74)</span></div>
+            <div class="price-row">₹3,799 <span class="price-old">₹4,299</span></div>
+            <label for="b3" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-4 cat-footwear tag-bestseller tag-sale">
+          <div class="product-media">
+            <span class="badge">Bestseller</span>
+            <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Red athletic sneakers">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Footwear</span>
+            <h3>Urban Statement Sneakers</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;<span>(152)</span></div>
+            <div class="size-row">
+              <span>Size</span>
+              <select class="size-select" aria-label="Select sneaker size">
+                <option>UK 7</option>
+                <option selected>UK 8</option>
+                <option>UK 9</option>
+                <option>UK 10</option>
+              </select>
+            </div>
+            <div class="price-row">₹2,699 <span class="price-old">₹3,199</span></div>
+            <label for="b4" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-5 cat-bags tag-bestseller">
+          <div class="product-media">
+            <span class="badge">Limited</span>
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600" alt="Brown leather handbag">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Bags &amp; More</span>
+            <h3>Everyday Leather Tote</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;<span>(61)</span></div>
+            <div class="price-row">₹2,199 <span class="price-old">₹2,799</span></div>
+            <label for="b5" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-6 cat-apparel tag-bestseller tag-new">
+          <div class="product-media">
+            <span class="badge">Pick</span>
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Modern streetwear outfit">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Apparel</span>
+            <h3>Weekend Layering Set</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;<span>(87)</span></div>
+            <div class="size-row">
+              <span>Size</span>
+              <select class="size-select" aria-label="Select apparel size">
+                <option>S</option>
+                <option selected>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+            </div>
+            <div class="price-row">₹1,499 <span class="price-old">₹1,899</span></div>
+            <label for="b6" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-7 cat-bags tag-sale">
+          <div class="product-media">
+            <span class="badge">On Sale</span>
+            <img src="https://images.unsplash.com/photo-1572048572872-2394404cf1f3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Minimal home decor piece">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Bags &amp; More</span>
+            <h3>Minimal Desk Accent</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;<span>(39)</span></div>
+            <div class="price-row">₹999 <span class="price-old">₹1,299</span></div>
+            <label for="b7" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-8 cat-watches tag-new">
+          <div class="product-media">
+            <span class="badge">New</span>
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600" alt="Leather strap chronograph watch">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Watches</span>
+            <h3>Heritage Chronograph Watch</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;<span>(43)</span></div>
+            <div class="price-row">₹4,499 <span class="price-old">₹4,999</span></div>
+            <label for="b8" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-9 cat-watches cat-tech tag-new tag-sale">
+          <div class="product-media">
+            <span class="badge">On Sale</span>
+            <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600" alt="Modern dark smartwatch">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Watches &amp; Tech</span>
+            <h3>Obsidian Smart Watch</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;<span>(112)</span></div>
+            <div class="price-row">₹5,299 <span class="price-old">₹6,499</span></div>
+            <label for="b9" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-10 cat-watches tag-new tag-sale">
+          <div class="product-media">
+            <span class="badge">New</span>
+            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600" alt="Polarized classic sunglasses">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Accessories</span>
+            <h3>Polarized Classic Sunglasses</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;<span>(58)</span></div>
+            <div class="price-row">₹1,299 <span class="price-old">₹1,799</span></div>
+            <label for="b10" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-11 cat-footwear tag-bestseller">
+          <div class="product-media">
+            <span class="badge">Bestseller</span>
+            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600" alt="Court low-top sneakers">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Footwear</span>
+            <h3>Court Low-Top Sneakers</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;<span>(104)</span></div>
+            <div class="size-row">
+              <span>Size</span>
+              <select class="size-select" aria-label="Select sneaker size">
+                <option>UK 7</option>
+                <option selected>UK 8</option>
+                <option>UK 9</option>
+                <option>UK 10</option>
+              </select>
+            </div>
+            <div class="price-row">₹2,999 <span class="price-old">₹3,699</span></div>
+            <label for="b11" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-12 cat-footwear tag-new tag-sale">
+          <div class="product-media">
+            <span class="badge">On Sale</span>
+            <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600" alt="Street style sneakers">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Footwear</span>
+            <h3>Canvas Street Sneakers</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;<span>(68)</span></div>
+            <div class="size-row">
+              <span>Size</span>
+              <select class="size-select" aria-label="Select sneaker size">
+                <option>UK 7</option>
+                <option selected>UK 8</option>
+                <option>UK 9</option>
+                <option>UK 10</option>
+              </select>
+            </div>
+            <div class="price-row">₹1,799 <span class="price-old">₹2,299</span></div>
+            <label for="b12" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-13 cat-apparel tag-bestseller">
+          <div class="product-media">
+            <span class="badge">Bestseller</span>
+            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600" alt="Black heavyweight cotton t-shirt">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Apparel</span>
+            <h3>Heavyweight Cotton Tee</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;<span>(141)</span></div>
+            <div class="size-row">
+              <span>Size</span>
+              <select class="size-select" aria-label="Select apparel size">
+                <option>S</option>
+                <option selected>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+            </div>
+            <div class="price-row">₹799 <span class="price-old">₹1,099</span></div>
+            <label for="b13" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-14 cat-apparel tag-new">
+          <div class="product-media">
+            <span class="badge">New</span>
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600" alt="Dark tailored jacket">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Apparel</span>
+            <h3>Tailored Utility Jacket</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;<span>(53)</span></div>
+            <div class="size-row">
+              <span>Size</span>
+              <select class="size-select" aria-label="Select apparel size">
+                <option>S</option>
+                <option selected>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+            </div>
+            <div class="price-row">₹3,299 <span class="price-old">₹3,999</span></div>
+            <label for="b14" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-15 cat-bags tag-bestseller tag-sale">
+          <div class="product-media">
+            <span class="badge">On Sale</span>
+            <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600" alt="Minimal black commuter backpack">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Bags &amp; More</span>
+            <h3>Commuter Travel Backpack</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;<span>(89)</span></div>
+            <div class="price-row">₹2,399 <span class="price-old">₹2,999</span></div>
+            <label for="b15" class="add-btn"></label>
+          </div>
+        </article>
+
+        <article class="product-card card-16 cat-bags tag-new">
+          <div class="product-media">
+            <span class="badge">New</span>
+            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600" alt="Structured leather carryall bag">
+          </div>
+          <div class="product-details">
+            <span class="product-cat">Bags &amp; More</span>
+            <h3>Structured Carryall Bag</h3>
+            <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;<span>(47)</span></div>
+            <div class="price-row">₹2,899 <span class="price-old">₹3,499</span></div>
+            <label for="b16" class="add-btn"></label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="offer-banner" id="offers">
+      <div>
+        <span class="kicker">Limited-Time Sale</span>
+        <h2>Weekend markdowns.<br>Up to 40% off.</h2>
+        <p>Selected watches, bags, sneakers, and audio gear at reduced prices until Sunday night.</p>
+        <div class="countdown">
+          <div class="time-box"><strong>02</strong><span>Days</span></div>
+          <div class="time-box"><strong>18</strong><span>Hours</span></div>
+          <div class="time-box"><strong>45</strong><span>Min</span></div>
+          <div class="time-box"><strong>10</strong><span>Sec</span></div>
+        </div>
+      </div>
+      <a class="btn-primary" href="#shop">Shop Deals &rarr;</a>
+    </div>
+
+    <section class="section" id="story">
+      <div class="story-layout">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000" alt="VEXORA retail store interior">
+        <div class="story-copy">
+          <span class="kicker">About VEXORA</span>
+          <h2>Simple design, chosen carefully.</h2>
+          <p>VEXORA started as a storefront concept centered on clean presentation and practical everyday pieces. Instead of cluttering the screen with endless options, the focus stays on a dependable mix of accessories, footwear, apparel, and desk essentials.</p>
+          <a class="btn-primary" href="#contact">Get in Touch &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="founder">
+      <div class="section-header">
+        <div>
+          <h2>Founder &amp; developer</h2>
+          <p>The person who designed and built this storefront.</p>
+        </div>
+      </div>
+      <div class="founder-card">
+        <div class="founder-avatar" aria-hidden="true">AR</div>
+        <div class="founder-info">
+          <span class="kicker">Project Creator</span>
+          <h3>AYUSH RAI</h3>
+          <p class="founder-role">Founder &amp; Front-End Developer</p>
+          <p class="founder-bio">Designed and coded VEXORA using pure HTML and CSS, focusing on clean layout, working filters, a live shopping bag drawer, and responsive design across desktop and mobile screens.</p>
+          <div class="founder-meta">
+            <div class="meta-item">
+              <span>Admission No.</span>
+              <strong>202B01010974</strong>
+            </div>
+            <div class="meta-item">
+              <span>Class</span>
+              <strong>CSE - 5</strong>
+            </div>
+            <div class="meta-item">
+              <span>Project</span>
+              <strong>VEXORA Storefront</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Why shop here</h2>
+          <p>Straightforward service from browsing to delivery.</p>
+        </div>
+      </div>
+      <div class="perk-grid">
+        <div class="perk-card">
+          <span class="perk-index">01</span>
+          <h3>Filterable catalog</h3>
+          <p>Jump between bestsellers, new drops, sale picks, and categories with instant CSS filtering.</p>
+        </div>
+        <div class="perk-card">
+          <span class="perk-index">02</span>
+          <h3>Live shopping bag</h3>
+          <p>Add or remove items and watch the header count and slide-over bag drawer update immediately.</p>
+        </div>
+        <div class="perk-card">
+          <span class="perk-index">03</span>
+          <h3>Clear delivery info</h3>
+          <p>Free shipping on qualifying orders over ₹999 with transparent pricing upfront.</p>
+        </div>
+        <div class="perk-card">
+          <span class="perk-index">04</span>
+          <h3>Direct support</h3>
+          <p>Reach out through the contact form below during weekday and Saturday support hours.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="section-header">
+        <div>
+          <h2>Customer feedback</h2>
+          <p>Sample reviews created for this front-end project.</p>
+        </div>
+      </div>
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>&ldquo;Clean layout and easy to scan. I filtered straight to watches and added two pieces to my bag in seconds.&rdquo;</p>
+          <strong>Riya S.</strong>
+        </div>
+        <div class="review-card">
+          <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>&ldquo;The dark theme with muted gold accents looks sharp, and the product cards stay readable on my phone.&rdquo;</p>
+          <strong>Arjun M.</strong>
+        </div>
+        <div class="review-card">
+          <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <p>&ldquo;Great variety across watches, headphones, footwear, and bags. Pricing and discounts are laid out clearly.&rdquo;</p>
+          <strong>Neha K.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Common questions</h2>
+          <p>Quick answers about how this demo storefront works.</p>
+        </div>
+      </div>
+      <div class="faq-grid">
+        <details>
+          <summary>How do the filters and bag work?</summary>
+          <p>They use hidden HTML radio buttons and checkboxes paired with CSS sibling selectors and counters to filter products and slide the shopping bag drawer open and closed.</p>
+        </details>
+        <details>
+          <summary>Are the prices and products real?</summary>
+          <p>No, all product titles, review counts, and Rupee prices are sample data created to demonstrate an e-commerce layout.</p>
+        </details>
+        <details>
+          <summary>Can I place a real order here?</summary>
+          <p>This is a pure HTML and CSS student project. Placing a demo order opens a confirmation screen without charging or storing data.</p>
+        </details>
+        <details>
+          <summary>Where can I update the contact details?</summary>
+          <p>The email, phone number, and address in the contact section and footer are placeholders that can be edited directly in the HTML.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="contact-grid">
+        <div>
+          <span class="kicker">Get in Touch</span>
+          <h2 style="font-size:32px; margin:10px 0 8px;">Send a message</h2>
+          <p style="color:var(--muted); font-size:13px;">Questions about the storefront, sizing, or collaboration? Fill out the form to send a quick demo note.</p>
+          <div class="contact-info-list">
+            <div class="contact-info-row">
+              <span>Email</span>
+              <p>hello@vexora.example</p>
+            </div>
+            <div class="contact-info-row">
+              <span>Phone</span>
+              <p>+91 XXXXXXXXX</p>
+            </div>
+            <div class="contact-info-row">
+              <span>Location</span>
+              <p>New Delhi, India</p>
+            </div>
+            <div class="contact-info-row">
+              <span>Hours</span>
+              <p>Mon&ndash;Sat, 9 AM &ndash; 6 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <form class="contact-form">
+            <div>
+              <label for="c-name">Full Name</label>
+              <input type="text" id="c-name" placeholder="Enter your name" required>
+            </div>
+            <div>
+              <label for="c-email">Email Address</label>
+              <input type="email" id="c-email" placeholder="you@example.com" required>
+            </div>
+            <div>
+              <label for="c-msg">Message</label>
+              <textarea id="c-msg" placeholder="Write your message here..." required></textarea>
+            </div>
+            <label for="contact-done" class="btn-primary send-btn">Send Message &rarr;</label>
+            <span class="form-note">Fill in all fields with a valid email to activate the button.</span>
+          </form>
+
+          <div class="form-success contact-success">
+            <h3>Message sent</h3>
+            <p>Thanks for reaching out. This is a static front-end demo, so no email was actually transmitted.</p>
+            <label for="contact-done" class="btn-outline">Send another message</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="newsletter">
+      <span class="kicker">Stay Updated</span>
+      <h2>Get notified about new drops.</h2>
+      <p>Occasional emails when new products or seasonal discounts go live.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="you@example.com" aria-label="Email address" required>
+        <label for="sub-done" class="btn-primary sub-btn">Subscribe</label>
+        <span class="field-error">Please enter a valid email address.</span>
+      </form>
+      <div class="sub-success">
+        <p>You&rsquo;re on the list! Thanks for subscribing to the VEXORA demo newsletter.</p>
+        <label for="sub-done" class="text-link">Change email</label>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand-logo" href="#home">VEX<span>ORA</span></a>
+        <p>Everyday accessories, footwear, apparel, and modern tech presented in a simple black-and-gold storefront built with pure HTML and CSS.</p>
+        <div class="social-links">
+          <a href="#contact" aria-label="Instagram">ig</a>
+          <a href="#contact" aria-label="Facebook">fb</a>
+          <a href="#contact" aria-label="X">x</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Shop</h3>
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#shop">All Products</a>
+        <a href="#offers">Offers</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Support</h3>
+        <a href="#contact">Contact</a>
+        <a href="#story">About</a>
+        <a href="#founder">Developer</a>
+        <label for="bag-open" style="display:block; margin:8px 0; color:#9c968a; font-size:12px; cursor:pointer;">Open Bag</label>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>hello@vexora.example</p>
+        <p>+91 XXXXXXXXX</p>
+        <p>New Delhi, India</p>
+        <p>Mon&ndash;Sat, 9 AM &ndash; 6 PM</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 VEXORA. Developed by AYUSH RAI (ADD. NO. - 202B01010974, CSE - 5).</span>
+      <span>Privacy &bull; Terms</span>
+    </div>
+  </footer>
+
+  <label for="bag-open" class="drawer-backdrop bag-backdrop" aria-label="Close bag"></label>
+  <aside class="drawer bag-drawer" aria-label="Shopping bag">
+    <div class="drawer-head">
+      <h2>Your Bag (<span class="bag-counter"></span>)</h2>
+      <label for="bag-open" class="drawer-close" aria-label="Close bag">&times;</label>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-empty bag-empty">Your bag is empty. Click &ldquo;Add to bag&rdquo; on any product to add it here.</div>
+
+      <div class="drawer-item bag-item-1">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200" alt="Classic Gold-Tone Watch">
+        <div class="drawer-item-info"><strong>Classic Gold-Tone Watch</strong><span>₹2,499</span></div>
+        <div class="drawer-item-actions"><label for="b1" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-2">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200" alt="Studio Wireless Headphones">
+        <div class="drawer-item-info"><strong>Studio Wireless Headphones</strong><span>₹1,899</span></div>
+        <div class="drawer-item-actions"><label for="b2" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-3">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=200" alt="Retro Instant Camera">
+        <div class="drawer-item-info"><strong>Retro Instant Camera</strong><span>₹3,799</span></div>
+        <div class="drawer-item-actions"><label for="b3" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-4">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200" alt="Urban Statement Sneakers">
+        <div class="drawer-item-info"><strong>Urban Statement Sneakers</strong><span>₹2,699</span></div>
+        <div class="drawer-item-actions"><label for="b4" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-5">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=200" alt="Everyday Leather Tote">
+        <div class="drawer-item-info"><strong>Everyday Leather Tote</strong><span>₹2,199</span></div>
+        <div class="drawer-item-actions"><label for="b5" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-6">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200" alt="Weekend Layering Set">
+        <div class="drawer-item-info"><strong>Weekend Layering Set</strong><span>₹1,499</span></div>
+        <div class="drawer-item-actions"><label for="b6" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-7">
+        <img src="https://images.unsplash.com/photo-1503606041000-df1b8f8b7a4b?w=200" alt="Minimal Desk Accent">
+        <div class="drawer-item-info"><strong>Minimal Desk Accent</strong><span>₹999</span></div>
+        <div class="drawer-item-actions"><label for="b7" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-8">
+        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=200" alt="Heritage Chronograph Watch">
+        <div class="drawer-item-info"><strong>Heritage Chronograph Watch</strong><span>₹4,499</span></div>
+        <div class="drawer-item-actions"><label for="b8" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-9">
+        <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=200" alt="Obsidian Smart Watch">
+        <div class="drawer-item-info"><strong>Obsidian Smart Watch</strong><span>₹5,299</span></div>
+        <div class="drawer-item-actions"><label for="b9" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-10">
+        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=200" alt="Polarized Classic Sunglasses">
+        <div class="drawer-item-info"><strong>Polarized Classic Sunglasses</strong><span>₹1,299</span></div>
+        <div class="drawer-item-actions"><label for="b10" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-11">
+        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=200" alt="Court Low-Top Sneakers">
+        <div class="drawer-item-info"><strong>Court Low-Top Sneakers</strong><span>₹2,999</span></div>
+        <div class="drawer-item-actions"><label for="b11" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-12">
+        <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=200" alt="Canvas Street Sneakers">
+        <div class="drawer-item-info"><strong>Canvas Street Sneakers</strong><span>₹1,799</span></div>
+        <div class="drawer-item-actions"><label for="b12" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-13">
+        <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=200" alt="Heavyweight Cotton Tee">
+        <div class="drawer-item-info"><strong>Heavyweight Cotton Tee</strong><span>₹799</span></div>
+        <div class="drawer-item-actions"><label for="b13" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-14">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" alt="Tailored Utility Jacket">
+        <div class="drawer-item-info"><strong>Tailored Utility Jacket</strong><span>₹3,299</span></div>
+        <div class="drawer-item-actions"><label for="b14" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-15">
+        <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=200" alt="Commuter Travel Backpack">
+        <div class="drawer-item-info"><strong>Commuter Travel Backpack</strong><span>₹2,399</span></div>
+        <div class="drawer-item-actions"><label for="b15" class="item-remove">Remove</label></div>
+      </div>
+
+      <div class="drawer-item bag-item-16">
+        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=200" alt="Structured Carryall Bag">
+        <div class="drawer-item-info"><strong>Structured Carryall Bag</strong><span>₹2,899</span></div>
+        <div class="drawer-item-actions"><label for="b16" class="item-remove">Remove</label></div>
+      </div>
+    </div>
+    <div class="drawer-foot bag-foot">
+      <p>Free shipping on orders above ₹999. Total is calculated at live checkout.</p>
+      <label for="order-done" class="btn-primary btn-full">Place Demo Order &rarr;</label>
+    </div>
+  </aside>
+
+  <div class="modal-overlay">
+    <div class="modal-box">
+      <span class="kicker">Demo Checkout</span>
+      <h2>Order received</h2>
+      <p>Your demo order confirmation worked using pure HTML and CSS. No payment was processed and no personal data was sent.</p>
+      <label for="order-done" class="btn-primary">Continue Shopping</label>
+    </div>
+  </div>
+</body>
+</html>
